@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurant Menu</title>
+  <link href="https://fonts.googleapis.com/css?family=Poppins:400,600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Poppins', Arial, sans-serif;
+      margin: 0;
+      background: #faf7f2;
+      color: #222;
+    }
+
+    .navbar {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 100;
+      left: 0;
+      right: 0;
+      padding: 0;
+    }
+
+    .navbar-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 20px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 600;
+      color: #ff5722;
+      margin-right: 1.2rem;
+    }
+
+    .restaurant-title {
+      font-size: 1.1rem;
+      font-weight: 500;
+      color: #222;
+    }
+
+    .auth-btn {
+      margin-left: 0.6rem;
+      padding: 0.38rem 0.8rem;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.97rem;
+      font-weight: 500;
+      cursor: pointer;
+      background: #fff;
+      color: #ff5722;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.03);
+      transition: background 0.2s, color 0.2s;
+      min-width: 70px;
+    }
+
+    .auth-btn.signup-btn {
+      background: #ff5722;
+      color: #fff;
+      border: 1px solid #ff5722;
+    }
+
+    .auth-btn:hover {
+      background: #ffe0d3;
+    }
+
+    .menu-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+      padding: 100px 20px 60px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .menu-item {
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+      overflow: hidden;
+      transition: transform 0.3s;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .menu-item:hover {
+      transform: scale(1.03);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+    }
+
+    .menu-item-details {
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .menu-item-title {
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .menu-item-desc {
+      font-size: 0.9rem;
+      color: #666;
+    }
+
+    .menu-item-price {
+      font-weight: 600;
+      color: #ff5722;
+    }
+
+    .menu-item-action {
+      padding: 0 15px 15px;
+    }
+
+    .menu-item-action button {
+      padding: 8px 16px;
+      background: #ff5722;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .menu-item-action button:hover {
+      background: #e64a19;
+    }
+
+    @media (max-width: 600px) {
+      .navbar-container {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .menu-list {
+        padding: 90px 10px 40px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="navbar-container">
+      <div class="navbar-left">
+        <span class="logo">🍴 Foodie</span>
+        <span class="restaurant-title" id="restaurant-title">Restaurant Name</span>
+      </div>
+      <div class="navbar-right">
+        <button class="auth-btn login-btn">Login</button>
+        <button class="auth-btn signup-btn">Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <section class="menu-list">
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?pizza" alt="Pizza">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Margherita Pizza</div>
+          <div class="menu-item-desc">Classic cheese & tomato pizza</div>
+          <div class="menu-item-price">₹299</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?burger" alt="Burger">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Cheese Burger</div>
+          <div class="menu-item-desc">Grilled beef patty with cheese</div>
+          <div class="menu-item-price">₹199</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?pasta" alt="Pasta">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Penne Alfredo</div>
+          <div class="menu-item-desc">Creamy white sauce pasta</div>
+          <div class="menu-item-price">₹249</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?noodles" alt="Noodles">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Hakka Noodles</div>
+          <div class="menu-item-desc">Stir-fried noodles with veggies</div>
+          <div class="menu-item-price">₹179</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?sushi" alt="Sushi">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Salmon Sushi</div>
+          <div class="menu-item-desc">Fresh salmon with rice</div>
+          <div class="menu-item-price">₹349</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+      <div class="menu-item">
+        <img src="https://source.unsplash.com/400x300/?dessert" alt="Dessert">
+        <div class="menu-item-details">
+          <div class="menu-item-title">Chocolate Lava Cake</div>
+          <div class="menu-item-desc">Warm molten chocolate center</div>
+          <div class="menu-item-price">₹149</div>
+        </div>
+        <div class="menu-item-action">
+          <button>Add to Cart</button>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
